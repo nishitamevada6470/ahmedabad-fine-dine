@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Instrument Serif Italic";
+    --font-body: "Lora";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.625rem;
+
+    --background: 0.94 0.02 55;
+    --foreground: 0.22 0.01 25;
+    --card: 0.97 0.01 60;
+    --card-foreground: 0.22 0.01 25;
+    --popover: 0.97 0.01 60;
+    --popover-foreground: 0.22 0.01 25;
+
+    --primary: 0.62 0.18 50;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.87 0.05 45;
+    --secondary-foreground: 0.28 0.01 30;
+    --muted: 0.88 0.03 50;
+    --muted-foreground: 0.45 0.01 40;
+
+    --accent: 0.72 0.16 52;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.91 0.02 55;
+    --input: 0.92 0.02 58;
+    --ring: 0.72 0.16 52;
+
+    --chart-1: 0.72 0.16 52;
+    --chart-2: 0.68 0.14 48;
+    --chart-3: 0.65 0.12 45;
+    --chart-4: 0.75 0.15 55;
+    --chart-5: 0.7 0.16 50;
+
+    --sidebar: 0.96 0.01 58;
+    --sidebar-foreground: 0.22 0.01 25;
+    --sidebar-primary: 0.62 0.18 50;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.88 0.03 50;
+    --sidebar-accent-foreground: 0.28 0.01 30;
+    --sidebar-border: 0.91 0.02 55;
+    --sidebar-ring: 0.72 0.16 52;
+  }
+
+  .dark {
+    --background: 0.14 0.01 20;
+    --foreground: 0.92 0.01 55;
+    --card: 0.18 0.01 22;
+    --card-foreground: 0.92 0.01 55;
+    --popover: 0.22 0.01 25;
+    --popover-foreground: 0.92 0.01 55;
+
+    --primary: 0.72 0.16 52;
+    --primary-foreground: 0.14 0.01 20;
+
+    --secondary: 0.28 0.01 30;
+    --secondary-foreground: 0.85 0.02 50;
+    --muted: 0.28 0.01 30;
+    --muted-foreground: 0.6 0.02 40;
+
+    --accent: 0.72 0.16 52;
+    --accent-foreground: 0.14 0.01 20;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.14 0.01 20;
+
+    --border: 0.26 0.01 25;
+    --input: 0.26 0.01 25;
+    --ring: 0.72 0.16 52;
+
+    --chart-1: 0.72 0.16 52;
+    --chart-2: 0.68 0.14 48;
+    --chart-3: 0.65 0.12 45;
+    --chart-4: 0.75 0.15 55;
+    --chart-5: 0.7 0.16 50;
+
+    --sidebar: 0.18 0.01 22;
+    --sidebar-foreground: 0.92 0.01 55;
+    --sidebar-primary: 0.72 0.16 52;
+    --sidebar-primary-foreground: 0.14 0.01 20;
+    --sidebar-accent: 0.28 0.01 30;
+    --sidebar-accent-foreground: 0.85 0.02 50;
+    --sidebar-border: 0.26 0.01 25;
+    --sidebar-ring: 0.72 0.16 52;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Instrument Serif Italic";
+  src: url("/assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/assets/fonts/Lora.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .text-luxury {
+    @apply text-foreground font-display text-xl tracking-wide;
+  }
+
+  .button-luxury {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg bg-accent text-accent-foreground font-body font-medium transition-smooth hover:opacity-90 active:scale-[0.98];
+  }
+
+  .card-elevated {
+    @apply bg-card border border-border rounded-lg p-6 shadow-md transition-smooth hover:shadow-lg;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .luxury-input {
+    @apply border-b-2 border-b-border rounded-none border-t-0 border-l-0 border-r-0 bg-transparent px-0 focus-visible:ring-0 focus-visible:border-b-accent transition-colors duration-200;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "overview": "A premium fine dining restaurant website for an Ahmedabad restaurant, showcasing a rich menu in Indian Rupees, online reservations, a photo gallery, and the full restaurant story.",
+  "features": [
+    "Hero banner with restaurant name and Ahmedabad location",
+    "Multi-category menu with INR pricing and dietary tags",
+    "Reservation form with date, time, party size, and confirmation",
+    "Photo gallery with lightbox viewer",
+    "Restaurant info, chef story, and contact details",
+    "Mobile-responsive luxurious design"
+  ],
+  "category": "food-dining",
+  "tags": [
+    "restaurant",
+    "fine-dining",
+    "ahmedabad",
+    "indian-cuisine",
+    "reservations",
+    "menu",
+    "gallery"
+  ],
+  "last_updated": "2026-04-21T14:09:30.594Z"
+}

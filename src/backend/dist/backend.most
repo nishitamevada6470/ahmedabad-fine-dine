@@ -1,0 +1,56 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DietaryTag__489003299 =
+  {#ContainsNuts; #DairyFree; #GlutenFree; #Spicy; #Vegan; #Vegetarian};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MenuCategory__796141541 =
+  {#Appetizers; #Beverages; #Desserts; #Mains; #Sides};
+type MenuItem__243732802 =
+  {
+    available : Bool;
+    category : MenuCategory__796141541;
+    description : Text;
+    dietaryTags : [DietaryTag__489003299];
+    id : Nat;
+    name : Text;
+    priceRupees : Float
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type ReservationStatus__324516031 = {#Cancelled; #Confirmed; #Pending};
+type Reservation__71818647 =
+  {
+    confirmationCode : Text;
+    createdAt : Int;
+    email : Text;
+    guestName : Text;
+    id : Nat;
+    partySize : Nat;
+    phone : Text;
+    reservationDate : Text;
+    reservationTime : Text;
+    specialRequests : Text;
+    status : ReservationStatus__324516031
+  };
+actor {
+  stable menuItems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MenuItem__243732802]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextReservationId : {var val : Nat};
+  stable reservations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Reservation__71818647]];
+      var elementIndex : Nat__490723111
+    };
+  stable reservationsByCode :
+    {var root : Node__46230540<Text, Nat>; var size : Nat__490723111}
+};

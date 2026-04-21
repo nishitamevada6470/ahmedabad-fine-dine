@@ -1,0 +1,71 @@
+type ReservationStatus = 
+ variant {
+   Cancelled;
+   Confirmed;
+   Pending;
+ };
+type ReservationResult = 
+ variant {
+   Err: text;
+   Ok: Reservation;
+ };
+type ReservationRequest = 
+ record {
+   email: text;
+   guestName: text;
+   partySize: nat;
+   phone: text;
+   reservationDate: text;
+   reservationTime: text;
+   specialRequests: text;
+ };
+type Reservation = 
+ record {
+   confirmationCode: text;
+   createdAt: int;
+   email: text;
+   guestName: text;
+   id: nat;
+   partySize: nat;
+   phone: text;
+   reservationDate: text;
+   reservationTime: text;
+   specialRequests: text;
+   status: ReservationStatus;
+ };
+type MenuItem = 
+ record {
+   available: bool;
+   category: MenuCategory;
+   description: text;
+   dietaryTags: vec DietaryTag;
+   id: nat;
+   name: text;
+   priceRupees: float64;
+ };
+type MenuCategory = 
+ variant {
+   Appetizers;
+   Beverages;
+   Desserts;
+   Mains;
+   Sides;
+ };
+type DietaryTag = 
+ variant {
+   ContainsNuts;
+   DairyFree;
+   GlutenFree;
+   Spicy;
+   Vegan;
+   Vegetarian;
+ };
+service : {
+  cancelReservation: (code: text) -> (bool);
+  getMenu: () -> (vec MenuItem) query;
+  getMenuByCategory: (category: MenuCategory) -> (vec MenuItem) query;
+  getReservationByCode: (code: text) -> (opt Reservation) query;
+  isDateTimeAvailable: (date: text, time: text) -> (bool) query;
+  listAllReservations: () -> (vec Reservation) query;
+  makeReservation: (req: ReservationRequest) -> (ReservationResult);
+}
